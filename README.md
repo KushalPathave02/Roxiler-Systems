@@ -93,7 +93,7 @@ Set a strong unique `JWT_SECRET`, production `NODE_ENV`, exact `FRONTEND_URL`, a
 The root `render.yaml` Blueprint creates a Node web service for the API and a static site for the frontend. Before creating the Blueprint:
 
 1. Create a Render PostgreSQL database in the same region as the API and copy its **internal** connection URL. Free Render Postgres expires after 30 days; use a paid database for persistent production data.
-2. In Render, choose **New → Blueprint**, connect this GitHub repository, and use the `main` branch. When prompted, provide the database URL for `DATABASE_URL`; Render generates `JWT_SECRET` and connects the frontend/API URLs automatically.
+2. In Render, choose **New → Blueprint**, connect this GitHub repository, and use the `main` branch. When prompted, provide the database URL for `DATABASE_URL` and the frontend URL for `FRONTEND_URL` (normally `https://ratesphere-frontend.onrender.com`). Render generates `JWT_SECRET` and connects the frontend to the API automatically.
 3. Wait for both services to deploy. Check the API at `/health`, then open the static-site URL and test registration/login.
 
 The API applies checked-in Prisma migrations during startup. The frontend and API are separate Render services; pushing commits to `main` triggers redeploys. Free API services spin down when idle, so the first request can take about a minute. Do not seed production with the demo credentials shown above.

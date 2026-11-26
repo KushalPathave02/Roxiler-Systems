@@ -1,0 +1,3 @@
+export function ConfirmDialog({ title, message, confirmLabel = 'Confirm', onConfirm, onCancel }: { title: string; message: string; confirmLabel?: string; onConfirm: () => void; onCancel: () => void }) {
+  return <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onCancel() }}><section className="dialog-card" role="alertdialog" aria-modal="true"><h2>{title}</h2><p>{message}</p><div className="dialog-actions"><button className="button button-secondary" onClick={onCancel}>Cancel</button><button className="button button-primary" onClick={onConfirm}>{confirmLabel}</button></div></section></div>
+}
